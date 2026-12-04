@@ -51,6 +51,9 @@ current golangci-lint refuses `1 << (iota)` in `metrics.go` (now
 `1 << iota`, the same constant); govulncheck on Go 1.24 reports a
 `net/http` vulnerability fixed only in 1.26.11, so the analysis runs on
 1.27.x, the Go that builds aursu/minio.
+The macOS test job got no runner within 15 minutes on two runs and was
+cancelled before its first step; it is out of the matrix (Linux and
+Windows stay; aursu/minio runs on Linux).
 
 `go.mod` also takes `github.com/prometheus/prometheus` from v0.303.0 to
 v0.311.3, for four vulnerabilities govulncheck reports in code this

@@ -55,7 +55,10 @@ jobs:
     strategy:
       matrix:
         go-version: [1.23.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # No macos-latest: in this fork the job got no runner within 15
+        # minutes twice and was cancelled before its first step
+        # (2026-12-04); aursu/minio builds and runs on Linux only.
+        os: [ubuntu-latest, windows-latest]
     steps:
     - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
       uses: actions/setup-go@v5
