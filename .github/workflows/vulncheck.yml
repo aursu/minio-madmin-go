@@ -5,12 +5,14 @@ on:
     - master
     - main
     - v3
+    - 'aursu/**'
 
   push:
     branches:
     - master
     - main
     - v3
+    - 'aursu/**'
 
 jobs:
   vulncheck:
