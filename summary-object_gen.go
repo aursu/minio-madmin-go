@@ -43,7 +43,7 @@ func (z *ObjectBitrotSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Parts")
 				return
 			}
-			if cap(z.Parts) >= int(zb0002) {
+			if uint64(cap(z.Parts)) >= uint64(zb0002) {
 				z.Parts = (z.Parts)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Parts = make([]int, 1024)
@@ -181,24 +181,12 @@ func (z *ObjectBitrotSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Parts")
 				return
 			}
-			if cap(z.Parts) >= int(zb0002) {
+			if uint64(cap(z.Parts)) >= uint64(zb0002) {
 				z.Parts = (z.Parts)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.Parts = make([]int, 1024)
 			} else {
 				z.Parts = make([]int, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.Parts) {
-					if za0001 == cap(z.Parts) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.Parts = append(make([]int, 0, 2*za0001), z.Parts...)
-						} else {
-							z.Parts = append(make([]int, 0, zb0002), z.Parts...)
-						}
-					}
-					z.Parts = (z.Parts)[:za0001+1]
-				}
+			for za0001 := range z.Parts {
 				z.Parts[za0001], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "Parts", za0001)
@@ -272,7 +260,7 @@ func (z *ObjectMetaSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Errors")
 				return
 			}
-			if cap(z.Errors) >= int(zb0002) {
+			if uint64(cap(z.Errors)) >= uint64(zb0002) {
 				z.Errors = (z.Errors)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Errors = make([]string, 1024)
@@ -505,24 +493,12 @@ func (z *ObjectMetaSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Errors")
 				return
 			}
-			if cap(z.Errors) >= int(zb0002) {
+			if uint64(cap(z.Errors)) >= uint64(zb0002) {
 				z.Errors = (z.Errors)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.Errors = make([]string, 1024)
 			} else {
 				z.Errors = make([]string, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.Errors) {
-					if za0001 == cap(z.Errors) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.Errors = append(make([]string, 0, 2*za0001), z.Errors...)
-						} else {
-							z.Errors = append(make([]string, 0, zb0002), z.Errors...)
-						}
-					}
-					z.Errors = (z.Errors)[:za0001+1]
-				}
+			for za0001 := range z.Errors {
 				z.Errors[za0001], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "Errors", za0001)
@@ -853,7 +829,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Errors")
 				return
 			}
-			if cap(z.Errors) >= int(zb0002) {
+			if uint64(cap(z.Errors)) >= uint64(zb0002) {
 				z.Errors = (z.Errors)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Errors = make([]string, 1024)
@@ -902,7 +878,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "PartNumbers")
 				return
 			}
-			if cap(z.PartNumbers) >= int(zb0003) {
+			if uint64(cap(z.PartNumbers)) >= uint64(zb0003) {
 				z.PartNumbers = (z.PartNumbers)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.PartNumbers = make([]int, 1024)
@@ -933,7 +909,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "ErasureDist")
 				return
 			}
-			if cap(z.ErasureDist) >= int(zb0004) {
+			if uint64(cap(z.ErasureDist)) >= uint64(zb0004) {
 				z.ErasureDist = (z.ErasureDist)[:zb0004]
 			} else if zb0004 > 1024 {
 				z.ErasureDist = make([]uint8, 1024)
@@ -976,7 +952,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Metas")
 				return
 			}
-			if cap(z.Metas) >= int(zb0005) {
+			if uint64(cap(z.Metas)) >= uint64(zb0005) {
 				z.Metas = (z.Metas)[:zb0005]
 			} else if zb0005 > 1024 {
 				z.Metas = make([]*ObjectMetaSummary, 1024)
@@ -1019,7 +995,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Parts")
 				return
 			}
-			if cap(z.Parts) >= int(zb0006) {
+			if uint64(cap(z.Parts)) >= uint64(zb0006) {
 				z.Parts = (z.Parts)[:zb0006]
 			} else if zb0006 > 1024 {
 				z.Parts = make([]*ObjectPartSummary, 1024)
@@ -1062,7 +1038,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Unknown")
 				return
 			}
-			if cap(z.Unknown) >= int(zb0007) {
+			if uint64(cap(z.Unknown)) >= uint64(zb0007) {
 				z.Unknown = (z.Unknown)[:zb0007]
 			} else if zb0007 > 1024 {
 				z.Unknown = make([]*ObjectUnknownSummary, 1024)
@@ -1105,7 +1081,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Versions")
 				return
 			}
-			if cap(z.Versions) >= int(zb0008) {
+			if uint64(cap(z.Versions)) >= uint64(zb0008) {
 				z.Versions = (z.Versions)[:zb0008]
 			} else if zb0008 > 1024 {
 				z.Versions = make([]*ObjectVersionSummary, 1024)
@@ -1148,7 +1124,7 @@ func (z *ObjectSummary) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Bitrot")
 				return
 			}
-			if cap(z.Bitrot) >= int(zb0009) {
+			if uint64(cap(z.Bitrot)) >= uint64(zb0009) {
 				z.Bitrot = (z.Bitrot)[:zb0009]
 			} else if zb0009 > 1024 {
 				z.Bitrot = make([]*ObjectBitrotSummary, 1024)
@@ -1580,24 +1556,12 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Errors")
 				return
 			}
-			if cap(z.Errors) >= int(zb0002) {
+			if uint64(cap(z.Errors)) >= uint64(zb0002) {
 				z.Errors = (z.Errors)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.Errors = make([]string, 1024)
 			} else {
 				z.Errors = make([]string, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.Errors) {
-					if za0001 == cap(z.Errors) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.Errors = append(make([]string, 0, 2*za0001), z.Errors...)
-						} else {
-							z.Errors = append(make([]string, 0, zb0002), z.Errors...)
-						}
-					}
-					z.Errors = (z.Errors)[:za0001+1]
-				}
+			for za0001 := range z.Errors {
 				z.Errors[za0001], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "Errors", za0001)
@@ -1633,24 +1597,12 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "PartNumbers")
 				return
 			}
-			if cap(z.PartNumbers) >= int(zb0003) {
+			if uint64(cap(z.PartNumbers)) >= uint64(zb0003) {
 				z.PartNumbers = (z.PartNumbers)[:zb0003]
-			} else if zb0003 > 1024 {
-				z.PartNumbers = make([]int, 1024)
 			} else {
 				z.PartNumbers = make([]int, zb0003)
 			}
-			for za0002 := 0; uint32(za0002) < zb0003; za0002++ {
-				if za0002 == len(z.PartNumbers) {
-					if za0002 == cap(z.PartNumbers) {
-						if uint64(zb0003) > 2*uint64(za0002) {
-							z.PartNumbers = append(make([]int, 0, 2*za0002), z.PartNumbers...)
-						} else {
-							z.PartNumbers = append(make([]int, 0, zb0003), z.PartNumbers...)
-						}
-					}
-					z.PartNumbers = (z.PartNumbers)[:za0002+1]
-				}
+			for za0002 := range z.PartNumbers {
 				z.PartNumbers[za0002], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "PartNumbers", za0002)
@@ -1668,24 +1620,12 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "ErasureDist")
 				return
 			}
-			if cap(z.ErasureDist) >= int(zb0004) {
+			if uint64(cap(z.ErasureDist)) >= uint64(zb0004) {
 				z.ErasureDist = (z.ErasureDist)[:zb0004]
-			} else if zb0004 > 1024 {
-				z.ErasureDist = make([]uint8, 1024)
 			} else {
 				z.ErasureDist = make([]uint8, zb0004)
 			}
-			for za0003 := 0; uint32(za0003) < zb0004; za0003++ {
-				if za0003 == len(z.ErasureDist) {
-					if za0003 == cap(z.ErasureDist) {
-						if uint64(zb0004) > 2*uint64(za0003) {
-							z.ErasureDist = append(make([]uint8, 0, 2*za0003), z.ErasureDist...)
-						} else {
-							z.ErasureDist = append(make([]uint8, 0, zb0004), z.ErasureDist...)
-						}
-					}
-					z.ErasureDist = (z.ErasureDist)[:za0003+1]
-				}
+			for za0003 := range z.ErasureDist {
 				z.ErasureDist[za0003], bts, err = msgp.ReadUint8Bytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "ErasureDist", za0003)
@@ -1715,7 +1655,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Metas")
 				return
 			}
-			if cap(z.Metas) >= int(zb0005) {
+			if uint64(cap(z.Metas)) >= uint64(zb0005) {
 				z.Metas = (z.Metas)[:zb0005]
 			} else if zb0005 > 1024 {
 				z.Metas = make([]*ObjectMetaSummary, 1024)
@@ -1761,7 +1701,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Parts")
 				return
 			}
-			if cap(z.Parts) >= int(zb0006) {
+			if uint64(cap(z.Parts)) >= uint64(zb0006) {
 				z.Parts = (z.Parts)[:zb0006]
 			} else if zb0006 > 1024 {
 				z.Parts = make([]*ObjectPartSummary, 1024)
@@ -1807,7 +1747,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Unknown")
 				return
 			}
-			if cap(z.Unknown) >= int(zb0007) {
+			if uint64(cap(z.Unknown)) >= uint64(zb0007) {
 				z.Unknown = (z.Unknown)[:zb0007]
 			} else if zb0007 > 1024 {
 				z.Unknown = make([]*ObjectUnknownSummary, 1024)
@@ -1853,7 +1793,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Versions")
 				return
 			}
-			if cap(z.Versions) >= int(zb0008) {
+			if uint64(cap(z.Versions)) >= uint64(zb0008) {
 				z.Versions = (z.Versions)[:zb0008]
 			} else if zb0008 > 1024 {
 				z.Versions = make([]*ObjectVersionSummary, 1024)
@@ -1899,7 +1839,7 @@ func (z *ObjectSummary) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Bitrot")
 				return
 			}
-			if cap(z.Bitrot) >= int(zb0009) {
+			if uint64(cap(z.Bitrot)) >= uint64(zb0009) {
 				z.Bitrot = (z.Bitrot)[:zb0009]
 			} else if zb0009 > 1024 {
 				z.Bitrot = make([]*ObjectBitrotSummary, 1024)

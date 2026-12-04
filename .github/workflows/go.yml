@@ -47,7 +47,8 @@ jobs:
          go install -v golang.org/x/tools/cmd/stringer@latest
          export PATH=${PATH}:$(go env GOPATH)/bin
          go generate ./... >/dev/null
-         (! git diff --name-only | grep '_gen.go$$') || (echo "Non-committed changes in auto-generated code is detected, please commit them to proceed." && false)
+         # '_gen.go$$' (upstream) never matched: a literal $ before the end.
+         (! git diff --name-only | grep '_gen.go$') || (echo "Non-committed changes in auto-generated code is detected, please commit them to proceed." && false)
 
   test:
     name: Testing Go ${{ matrix.go-version }} on ${{ matrix.os }}

@@ -71,7 +71,7 @@ func (z *BucketScanInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Completed")
 				return
 			}
-			if cap(z.Completed) >= int(zb0002) {
+			if uint64(cap(z.Completed)) >= uint64(zb0002) {
 				z.Completed = (z.Completed)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Completed = make([]time.Time, 1024)
@@ -326,24 +326,12 @@ func (z *BucketScanInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Completed")
 				return
 			}
-			if cap(z.Completed) >= int(zb0002) {
+			if uint64(cap(z.Completed)) >= uint64(zb0002) {
 				z.Completed = (z.Completed)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.Completed = make([]time.Time, 1024)
 			} else {
 				z.Completed = make([]time.Time, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.Completed) {
-					if za0001 == cap(z.Completed) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.Completed = append(make([]time.Time, 0, 2*za0001), z.Completed...)
-						} else {
-							z.Completed = append(make([]time.Time, 0, zb0002), z.Completed...)
-						}
-					}
-					z.Completed = (z.Completed)[:za0001+1]
-				}
+			for za0001 := range z.Completed {
 				z.Completed[za0001], bts, err = msgp.ReadTimeBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "Completed", za0001)

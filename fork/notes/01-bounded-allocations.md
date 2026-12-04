@@ -7,12 +7,19 @@ aursu/minio pins.
 
 - `go.mod`: `github.com/tinylib/msgp` v1.2.5 → v1.6.5, and
   `replace github.com/tinylib/msgp => github.com/aursu/msgp
-  v1.6.5-aursu.1`, so that `go generate` uses the generator of the msgp
+  v1.6.5-aursu.2`, so that `go generate` uses the generator of the msgp
   fork (aursu/msgp, its note 01).
 - The 16 `*_gen.go` files and their tests are regenerated with it
-  (`go generate -run '^msgp' ./...`; the `stringer` directives are not
-  touched); 15 change, `utils_gen.go` comes out the same. No hand
-  edit.
+  (`go generate -run 'go:generate msgp' ./...`; the `stringer`
+  directives are not touched). No hand edit to generated code.
+
+  Corrected on 2026-12-04: the first regeneration ran plain
+  `go generate ./...`, which stops a package at its first failing
+  directive (`stringer` was not installed), so `utils_gen.go`, after
+  `trace.go`, kept upstream's code; and `-run '^msgp'`, used to check
+  it, matches nothing (`-run` is matched against the whole directive,
+  `//go:generate msgp …`). All 16 are regenerated now, with
+  `v1.6.5-aursu.2`.
 
 The replace applies only to this module's own builds and generation; a
 consumer gets the runtime of whatever msgp it builds with (aursu/minio
@@ -71,6 +78,11 @@ default. `TestParsePrometheusResults…` caught it. Any consumer that
 builds with a newer `common` has the same panic on `v3.0.110` and
 earlier: aursu/mc (madmin v3.0.107, common v0.67.5) panics in
 `mc admin prometheus metrics --json`, reproduced on its `master`.
+
+The Regenerate step's check never worked, upstream either: `grep
+'_gen.go$$'` needs a literal `$` before the end of the line (a Makefile
+escape copied into YAML), so a changed `*_gen.go` passed. It is
+`'_gen.go$'` now.
 
 ## Tests
 

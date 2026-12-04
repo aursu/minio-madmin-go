@@ -461,7 +461,7 @@ func (z *BackendInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "StandardSCData")
 				return
 			}
-			if cap(z.StandardSCData) >= int(zb0005) {
+			if uint64(cap(z.StandardSCData)) >= uint64(zb0005) {
 				z.StandardSCData = (z.StandardSCData)[:zb0005]
 			} else if zb0005 > 1024 {
 				z.StandardSCData = make([]int, 1024)
@@ -492,7 +492,7 @@ func (z *BackendInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "StandardSCParities")
 				return
 			}
-			if cap(z.StandardSCParities) >= int(zb0006) {
+			if uint64(cap(z.StandardSCParities)) >= uint64(zb0006) {
 				z.StandardSCParities = (z.StandardSCParities)[:zb0006]
 			} else if zb0006 > 1024 {
 				z.StandardSCParities = make([]int, 1024)
@@ -523,7 +523,7 @@ func (z *BackendInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "RRSCData")
 				return
 			}
-			if cap(z.RRSCData) >= int(zb0007) {
+			if uint64(cap(z.RRSCData)) >= uint64(zb0007) {
 				z.RRSCData = (z.RRSCData)[:zb0007]
 			} else if zb0007 > 1024 {
 				z.RRSCData = make([]int, 1024)
@@ -554,7 +554,7 @@ func (z *BackendInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "RRSCParities")
 				return
 			}
-			if cap(z.RRSCParities) >= int(zb0008) {
+			if uint64(cap(z.RRSCParities)) >= uint64(zb0008) {
 				z.RRSCParities = (z.RRSCParities)[:zb0008]
 			} else if zb0008 > 1024 {
 				z.RRSCParities = make([]int, 1024)
@@ -585,7 +585,7 @@ func (z *BackendInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "TotalSets")
 				return
 			}
-			if cap(z.TotalSets) >= int(zb0009) {
+			if uint64(cap(z.TotalSets)) >= uint64(zb0009) {
 				z.TotalSets = (z.TotalSets)[:zb0009]
 			} else if zb0009 > 1024 {
 				z.TotalSets = make([]int, 1024)
@@ -616,7 +616,7 @@ func (z *BackendInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "DrivesPerSet")
 				return
 			}
-			if cap(z.DrivesPerSet) >= int(zb0010) {
+			if uint64(cap(z.DrivesPerSet)) >= uint64(zb0010) {
 				z.DrivesPerSet = (z.DrivesPerSet)[:zb0010]
 			} else if zb0010 > 1024 {
 				z.DrivesPerSet = make([]int, 1024)
@@ -1041,24 +1041,12 @@ func (z *BackendInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "StandardSCData")
 				return
 			}
-			if cap(z.StandardSCData) >= int(zb0005) {
+			if uint64(cap(z.StandardSCData)) >= uint64(zb0005) {
 				z.StandardSCData = (z.StandardSCData)[:zb0005]
-			} else if zb0005 > 1024 {
-				z.StandardSCData = make([]int, 1024)
 			} else {
 				z.StandardSCData = make([]int, zb0005)
 			}
-			for za0005 := 0; uint32(za0005) < zb0005; za0005++ {
-				if za0005 == len(z.StandardSCData) {
-					if za0005 == cap(z.StandardSCData) {
-						if uint64(zb0005) > 2*uint64(za0005) {
-							z.StandardSCData = append(make([]int, 0, 2*za0005), z.StandardSCData...)
-						} else {
-							z.StandardSCData = append(make([]int, 0, zb0005), z.StandardSCData...)
-						}
-					}
-					z.StandardSCData = (z.StandardSCData)[:za0005+1]
-				}
+			for za0005 := range z.StandardSCData {
 				z.StandardSCData[za0005], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "StandardSCData", za0005)
@@ -1076,24 +1064,12 @@ func (z *BackendInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "StandardSCParities")
 				return
 			}
-			if cap(z.StandardSCParities) >= int(zb0006) {
+			if uint64(cap(z.StandardSCParities)) >= uint64(zb0006) {
 				z.StandardSCParities = (z.StandardSCParities)[:zb0006]
-			} else if zb0006 > 1024 {
-				z.StandardSCParities = make([]int, 1024)
 			} else {
 				z.StandardSCParities = make([]int, zb0006)
 			}
-			for za0006 := 0; uint32(za0006) < zb0006; za0006++ {
-				if za0006 == len(z.StandardSCParities) {
-					if za0006 == cap(z.StandardSCParities) {
-						if uint64(zb0006) > 2*uint64(za0006) {
-							z.StandardSCParities = append(make([]int, 0, 2*za0006), z.StandardSCParities...)
-						} else {
-							z.StandardSCParities = append(make([]int, 0, zb0006), z.StandardSCParities...)
-						}
-					}
-					z.StandardSCParities = (z.StandardSCParities)[:za0006+1]
-				}
+			for za0006 := range z.StandardSCParities {
 				z.StandardSCParities[za0006], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "StandardSCParities", za0006)
@@ -1111,24 +1087,12 @@ func (z *BackendInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "RRSCData")
 				return
 			}
-			if cap(z.RRSCData) >= int(zb0007) {
+			if uint64(cap(z.RRSCData)) >= uint64(zb0007) {
 				z.RRSCData = (z.RRSCData)[:zb0007]
-			} else if zb0007 > 1024 {
-				z.RRSCData = make([]int, 1024)
 			} else {
 				z.RRSCData = make([]int, zb0007)
 			}
-			for za0007 := 0; uint32(za0007) < zb0007; za0007++ {
-				if za0007 == len(z.RRSCData) {
-					if za0007 == cap(z.RRSCData) {
-						if uint64(zb0007) > 2*uint64(za0007) {
-							z.RRSCData = append(make([]int, 0, 2*za0007), z.RRSCData...)
-						} else {
-							z.RRSCData = append(make([]int, 0, zb0007), z.RRSCData...)
-						}
-					}
-					z.RRSCData = (z.RRSCData)[:za0007+1]
-				}
+			for za0007 := range z.RRSCData {
 				z.RRSCData[za0007], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "RRSCData", za0007)
@@ -1146,24 +1110,12 @@ func (z *BackendInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "RRSCParities")
 				return
 			}
-			if cap(z.RRSCParities) >= int(zb0008) {
+			if uint64(cap(z.RRSCParities)) >= uint64(zb0008) {
 				z.RRSCParities = (z.RRSCParities)[:zb0008]
-			} else if zb0008 > 1024 {
-				z.RRSCParities = make([]int, 1024)
 			} else {
 				z.RRSCParities = make([]int, zb0008)
 			}
-			for za0008 := 0; uint32(za0008) < zb0008; za0008++ {
-				if za0008 == len(z.RRSCParities) {
-					if za0008 == cap(z.RRSCParities) {
-						if uint64(zb0008) > 2*uint64(za0008) {
-							z.RRSCParities = append(make([]int, 0, 2*za0008), z.RRSCParities...)
-						} else {
-							z.RRSCParities = append(make([]int, 0, zb0008), z.RRSCParities...)
-						}
-					}
-					z.RRSCParities = (z.RRSCParities)[:za0008+1]
-				}
+			for za0008 := range z.RRSCParities {
 				z.RRSCParities[za0008], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "RRSCParities", za0008)
@@ -1181,24 +1133,12 @@ func (z *BackendInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "TotalSets")
 				return
 			}
-			if cap(z.TotalSets) >= int(zb0009) {
+			if uint64(cap(z.TotalSets)) >= uint64(zb0009) {
 				z.TotalSets = (z.TotalSets)[:zb0009]
-			} else if zb0009 > 1024 {
-				z.TotalSets = make([]int, 1024)
 			} else {
 				z.TotalSets = make([]int, zb0009)
 			}
-			for za0009 := 0; uint32(za0009) < zb0009; za0009++ {
-				if za0009 == len(z.TotalSets) {
-					if za0009 == cap(z.TotalSets) {
-						if uint64(zb0009) > 2*uint64(za0009) {
-							z.TotalSets = append(make([]int, 0, 2*za0009), z.TotalSets...)
-						} else {
-							z.TotalSets = append(make([]int, 0, zb0009), z.TotalSets...)
-						}
-					}
-					z.TotalSets = (z.TotalSets)[:za0009+1]
-				}
+			for za0009 := range z.TotalSets {
 				z.TotalSets[za0009], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "TotalSets", za0009)
@@ -1216,24 +1156,12 @@ func (z *BackendInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "DrivesPerSet")
 				return
 			}
-			if cap(z.DrivesPerSet) >= int(zb0010) {
+			if uint64(cap(z.DrivesPerSet)) >= uint64(zb0010) {
 				z.DrivesPerSet = (z.DrivesPerSet)[:zb0010]
-			} else if zb0010 > 1024 {
-				z.DrivesPerSet = make([]int, 1024)
 			} else {
 				z.DrivesPerSet = make([]int, zb0010)
 			}
-			for za0010 := 0; uint32(za0010) < zb0010; za0010++ {
-				if za0010 == len(z.DrivesPerSet) {
-					if za0010 == cap(z.DrivesPerSet) {
-						if uint64(zb0010) > 2*uint64(za0010) {
-							z.DrivesPerSet = append(make([]int, 0, 2*za0010), z.DrivesPerSet...)
-						} else {
-							z.DrivesPerSet = append(make([]int, 0, zb0010), z.DrivesPerSet...)
-						}
-					}
-					z.DrivesPerSet = (z.DrivesPerSet)[:za0010+1]
-				}
+			for za0010 := range z.DrivesPerSet {
 				z.DrivesPerSet[za0010], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "DrivesPerSet", za0010)
@@ -5455,7 +5383,7 @@ func (z *ErasureBackend) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "TotalSets")
 				return
 			}
-			if cap(z.TotalSets) >= int(zb0003) {
+			if uint64(cap(z.TotalSets)) >= uint64(zb0003) {
 				z.TotalSets = (z.TotalSets)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.TotalSets = make([]int, 1024)
@@ -5486,7 +5414,7 @@ func (z *ErasureBackend) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "DrivesPerSet")
 				return
 			}
-			if cap(z.DrivesPerSet) >= int(zb0004) {
+			if uint64(cap(z.DrivesPerSet)) >= uint64(zb0004) {
 				z.DrivesPerSet = (z.DrivesPerSet)[:zb0004]
 			} else if zb0004 > 1024 {
 				z.DrivesPerSet = make([]int, 1024)
@@ -5708,24 +5636,12 @@ func (z *ErasureBackend) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "TotalSets")
 				return
 			}
-			if cap(z.TotalSets) >= int(zb0003) {
+			if uint64(cap(z.TotalSets)) >= uint64(zb0003) {
 				z.TotalSets = (z.TotalSets)[:zb0003]
-			} else if zb0003 > 1024 {
-				z.TotalSets = make([]int, 1024)
 			} else {
 				z.TotalSets = make([]int, zb0003)
 			}
-			for za0001 := 0; uint32(za0001) < zb0003; za0001++ {
-				if za0001 == len(z.TotalSets) {
-					if za0001 == cap(z.TotalSets) {
-						if uint64(zb0003) > 2*uint64(za0001) {
-							z.TotalSets = append(make([]int, 0, 2*za0001), z.TotalSets...)
-						} else {
-							z.TotalSets = append(make([]int, 0, zb0003), z.TotalSets...)
-						}
-					}
-					z.TotalSets = (z.TotalSets)[:za0001+1]
-				}
+			for za0001 := range z.TotalSets {
 				z.TotalSets[za0001], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "TotalSets", za0001)
@@ -5743,24 +5659,12 @@ func (z *ErasureBackend) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "DrivesPerSet")
 				return
 			}
-			if cap(z.DrivesPerSet) >= int(zb0004) {
+			if uint64(cap(z.DrivesPerSet)) >= uint64(zb0004) {
 				z.DrivesPerSet = (z.DrivesPerSet)[:zb0004]
-			} else if zb0004 > 1024 {
-				z.DrivesPerSet = make([]int, 1024)
 			} else {
 				z.DrivesPerSet = make([]int, zb0004)
 			}
-			for za0002 := 0; uint32(za0002) < zb0004; za0002++ {
-				if za0002 == len(z.DrivesPerSet) {
-					if za0002 == cap(z.DrivesPerSet) {
-						if uint64(zb0004) > 2*uint64(za0002) {
-							z.DrivesPerSet = append(make([]int, 0, 2*za0002), z.DrivesPerSet...)
-						} else {
-							z.DrivesPerSet = append(make([]int, 0, zb0004), z.DrivesPerSet...)
-						}
-					}
-					z.DrivesPerSet = (z.DrivesPerSet)[:za0002+1]
-				}
+			for za0002 := range z.DrivesPerSet {
 				z.DrivesPerSet[za0002], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "DrivesPerSet", za0002)
@@ -6217,7 +6121,7 @@ func (z *GCStats) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Pause")
 				return
 			}
-			if cap(z.Pause) >= int(zb0002) {
+			if uint64(cap(z.Pause)) >= uint64(zb0002) {
 				z.Pause = (z.Pause)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Pause = make([]time.Duration, 1024)
@@ -6248,7 +6152,7 @@ func (z *GCStats) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "PauseEnd")
 				return
 			}
-			if cap(z.PauseEnd) >= int(zb0003) {
+			if uint64(cap(z.PauseEnd)) >= uint64(zb0003) {
 				z.PauseEnd = (z.PauseEnd)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.PauseEnd = make([]time.Time, 1024)
@@ -6428,24 +6332,12 @@ func (z *GCStats) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Pause")
 				return
 			}
-			if cap(z.Pause) >= int(zb0002) {
+			if uint64(cap(z.Pause)) >= uint64(zb0002) {
 				z.Pause = (z.Pause)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.Pause = make([]time.Duration, 1024)
 			} else {
 				z.Pause = make([]time.Duration, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.Pause) {
-					if za0001 == cap(z.Pause) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.Pause = append(make([]time.Duration, 0, 2*za0001), z.Pause...)
-						} else {
-							z.Pause = append(make([]time.Duration, 0, zb0002), z.Pause...)
-						}
-					}
-					z.Pause = (z.Pause)[:za0001+1]
-				}
+			for za0001 := range z.Pause {
 				z.Pause[za0001], bts, err = msgp.ReadDurationBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "Pause", za0001)
@@ -6463,24 +6355,12 @@ func (z *GCStats) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "PauseEnd")
 				return
 			}
-			if cap(z.PauseEnd) >= int(zb0003) {
+			if uint64(cap(z.PauseEnd)) >= uint64(zb0003) {
 				z.PauseEnd = (z.PauseEnd)[:zb0003]
-			} else if zb0003 > 1024 {
-				z.PauseEnd = make([]time.Time, 1024)
 			} else {
 				z.PauseEnd = make([]time.Time, zb0003)
 			}
-			for za0002 := 0; uint32(za0002) < zb0003; za0002++ {
-				if za0002 == len(z.PauseEnd) {
-					if za0002 == cap(z.PauseEnd) {
-						if uint64(zb0003) > 2*uint64(za0002) {
-							z.PauseEnd = append(make([]time.Time, 0, 2*za0002), z.PauseEnd...)
-						} else {
-							z.PauseEnd = append(make([]time.Time, 0, zb0003), z.PauseEnd...)
-						}
-					}
-					z.PauseEnd = (z.PauseEnd)[:za0002+1]
-				}
+			for za0002 := range z.PauseEnd {
 				z.PauseEnd[za0002], bts, err = msgp.ReadTimeBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "PauseEnd", za0002)
@@ -6539,7 +6419,7 @@ func (z *InfoMessage) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Domain")
 				return
 			}
-			if cap(z.Domain) >= int(zb0002) {
+			if uint64(cap(z.Domain)) >= uint64(zb0002) {
 				z.Domain = (z.Domain)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Domain = make([]string, 1024)
@@ -6578,7 +6458,7 @@ func (z *InfoMessage) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "SQSARN")
 				return
 			}
-			if cap(z.SQSARN) >= int(zb0003) {
+			if uint64(cap(z.SQSARN)) >= uint64(zb0003) {
 				z.SQSARN = (z.SQSARN)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.SQSARN = make([]string, 1024)
@@ -6851,7 +6731,7 @@ func (z *InfoMessage) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Servers")
 				return
 			}
-			if cap(z.Servers) >= int(zb0009) {
+			if uint64(cap(z.Servers)) >= uint64(zb0009) {
 				z.Servers = (z.Servers)[:zb0009]
 			} else if zb0009 > 1024 {
 				z.Servers = make([]ServerProperties, 1024)
@@ -7619,24 +7499,12 @@ func (z *InfoMessage) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Domain")
 				return
 			}
-			if cap(z.Domain) >= int(zb0002) {
+			if uint64(cap(z.Domain)) >= uint64(zb0002) {
 				z.Domain = (z.Domain)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.Domain = make([]string, 1024)
 			} else {
 				z.Domain = make([]string, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.Domain) {
-					if za0001 == cap(z.Domain) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.Domain = append(make([]string, 0, 2*za0001), z.Domain...)
-						} else {
-							z.Domain = append(make([]string, 0, zb0002), z.Domain...)
-						}
-					}
-					z.Domain = (z.Domain)[:za0001+1]
-				}
+			for za0001 := range z.Domain {
 				z.Domain[za0001], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "Domain", za0001)
@@ -7662,24 +7530,12 @@ func (z *InfoMessage) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "SQSARN")
 				return
 			}
-			if cap(z.SQSARN) >= int(zb0003) {
+			if uint64(cap(z.SQSARN)) >= uint64(zb0003) {
 				z.SQSARN = (z.SQSARN)[:zb0003]
-			} else if zb0003 > 1024 {
-				z.SQSARN = make([]string, 1024)
 			} else {
 				z.SQSARN = make([]string, zb0003)
 			}
-			for za0002 := 0; uint32(za0002) < zb0003; za0002++ {
-				if za0002 == len(z.SQSARN) {
-					if za0002 == cap(z.SQSARN) {
-						if uint64(zb0003) > 2*uint64(za0002) {
-							z.SQSARN = append(make([]string, 0, 2*za0002), z.SQSARN...)
-						} else {
-							z.SQSARN = append(make([]string, 0, zb0003), z.SQSARN...)
-						}
-					}
-					z.SQSARN = (z.SQSARN)[:za0002+1]
-				}
+			for za0002 := range z.SQSARN {
 				z.SQSARN[za0002], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "SQSARN", za0002)
@@ -7939,7 +7795,7 @@ func (z *InfoMessage) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Servers")
 				return
 			}
-			if cap(z.Servers) >= int(zb0009) {
+			if uint64(cap(z.Servers)) >= uint64(zb0009) {
 				z.Servers = (z.Servers)[:zb0009]
 			} else if zb0009 > 1024 {
 				z.Servers = make([]ServerProperties, 1024)
@@ -9372,7 +9228,7 @@ func (z *ServerProperties) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Disks")
 				return
 			}
-			if cap(z.Disks) >= int(zb0003) {
+			if uint64(cap(z.Disks)) >= uint64(zb0003) {
 				z.Disks = (z.Disks)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.Disks = make([]Disk, 1024)
@@ -9411,7 +9267,7 @@ func (z *ServerProperties) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "PoolNumbers")
 				return
 			}
-			if cap(z.PoolNumbers) >= int(zb0004) {
+			if uint64(cap(z.PoolNumbers)) >= uint64(zb0004) {
 				z.PoolNumbers = (z.PoolNumbers)[:zb0004]
 			} else if zb0004 > 1024 {
 				z.PoolNumbers = make([]int, 1024)
@@ -10300,7 +10156,7 @@ func (z *ServerProperties) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Disks")
 				return
 			}
-			if cap(z.Disks) >= int(zb0003) {
+			if uint64(cap(z.Disks)) >= uint64(zb0003) {
 				z.Disks = (z.Disks)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.Disks = make([]Disk, 1024)
@@ -10343,24 +10199,12 @@ func (z *ServerProperties) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "PoolNumbers")
 				return
 			}
-			if cap(z.PoolNumbers) >= int(zb0004) {
+			if uint64(cap(z.PoolNumbers)) >= uint64(zb0004) {
 				z.PoolNumbers = (z.PoolNumbers)[:zb0004]
-			} else if zb0004 > 1024 {
-				z.PoolNumbers = make([]int, 1024)
 			} else {
 				z.PoolNumbers = make([]int, zb0004)
 			}
-			for za0004 := 0; uint32(za0004) < zb0004; za0004++ {
-				if za0004 == len(z.PoolNumbers) {
-					if za0004 == cap(z.PoolNumbers) {
-						if uint64(zb0004) > 2*uint64(za0004) {
-							z.PoolNumbers = append(make([]int, 0, 2*za0004), z.PoolNumbers...)
-						} else {
-							z.PoolNumbers = append(make([]int, 0, zb0004), z.PoolNumbers...)
-						}
-					}
-					z.PoolNumbers = (z.PoolNumbers)[:za0004+1]
-				}
+			for za0004 := range z.PoolNumbers {
 				z.PoolNumbers[za0004], bts, err = msgp.ReadIntBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "PoolNumbers", za0004)
@@ -10619,7 +10463,7 @@ func (z *Services) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "KMSStatus")
 				return
 			}
-			if cap(z.KMSStatus) >= int(zb0002) {
+			if uint64(cap(z.KMSStatus)) >= uint64(zb0002) {
 				z.KMSStatus = (z.KMSStatus)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.KMSStatus = make([]KMS, 1024)
@@ -10689,7 +10533,7 @@ func (z *Services) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Logger")
 				return
 			}
-			if cap(z.Logger) >= int(zb0004) {
+			if uint64(cap(z.Logger)) >= uint64(zb0004) {
 				z.Logger = (z.Logger)[:zb0004]
 			} else if zb0004 > 1024 {
 				z.Logger = make([]Logger, 1024)
@@ -10778,7 +10622,7 @@ func (z *Services) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Audit")
 				return
 			}
-			if cap(z.Audit) >= int(zb0007) {
+			if uint64(cap(z.Audit)) >= uint64(zb0007) {
 				z.Audit = (z.Audit)[:zb0007]
 			} else if zb0007 > 1024 {
 				z.Audit = make([]Audit, 1024)
@@ -10867,7 +10711,7 @@ func (z *Services) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Notifications")
 				return
 			}
-			if cap(z.Notifications) >= int(zb0010) {
+			if uint64(cap(z.Notifications)) >= uint64(zb0010) {
 				z.Notifications = (z.Notifications)[:zb0010]
 			} else if zb0010 > 1024 {
 				z.Notifications = make([]map[string][]TargetIDStatus, 1024)
@@ -10915,7 +10759,7 @@ func (z *Services) DecodeMsg(dc *msgp.Reader) (err error) {
 						err = msgp.WrapError(err, "Notifications", za0008, za0009)
 						return
 					}
-					if cap(za0010) >= int(zb0012) {
+					if uint64(cap(za0010)) >= uint64(zb0012) {
 						za0010 = (za0010)[:zb0012]
 					} else if zb0012 > 1024 {
 						za0010 = make([]TargetIDStatus, 1024)
@@ -11500,7 +11344,7 @@ func (z *Services) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "KMSStatus")
 				return
 			}
-			if cap(z.KMSStatus) >= int(zb0002) {
+			if uint64(cap(z.KMSStatus)) >= uint64(zb0002) {
 				z.KMSStatus = (z.KMSStatus)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.KMSStatus = make([]KMS, 1024)
@@ -11574,7 +11418,7 @@ func (z *Services) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Logger")
 				return
 			}
-			if cap(z.Logger) >= int(zb0004) {
+			if uint64(cap(z.Logger)) >= uint64(zb0004) {
 				z.Logger = (z.Logger)[:zb0004]
 			} else if zb0004 > 1024 {
 				z.Logger = make([]Logger, 1024)
@@ -11671,7 +11515,7 @@ func (z *Services) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Audit")
 				return
 			}
-			if cap(z.Audit) >= int(zb0007) {
+			if uint64(cap(z.Audit)) >= uint64(zb0007) {
 				z.Audit = (z.Audit)[:zb0007]
 			} else if zb0007 > 1024 {
 				z.Audit = make([]Audit, 1024)
@@ -11768,7 +11612,7 @@ func (z *Services) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Notifications")
 				return
 			}
-			if cap(z.Notifications) >= int(zb0010) {
+			if uint64(cap(z.Notifications)) >= uint64(zb0010) {
 				z.Notifications = (z.Notifications)[:zb0010]
 			} else if zb0010 > 1024 {
 				z.Notifications = make([]map[string][]TargetIDStatus, 1024)
@@ -11824,7 +11668,7 @@ func (z *Services) UnmarshalMsg(bts []byte) (o []byte, err error) {
 						err = msgp.WrapError(msgp.ErrShortBytes, "Notifications", za0008, za0009)
 						return
 					}
-					if cap(za0010) >= int(zb0012) {
+					if uint64(cap(za0010)) >= uint64(zb0012) {
 						za0010 = (za0010)[:zb0012]
 					} else if zb0012 > 1024 {
 						za0010 = make([]TargetIDStatus, 1024)
@@ -12163,7 +12007,7 @@ func (z *StorageInfo) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Disks")
 				return
 			}
-			if cap(z.Disks) >= int(zb0002) {
+			if uint64(cap(z.Disks)) >= uint64(zb0002) {
 				z.Disks = (z.Disks)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Disks = make([]Disk, 1024)
@@ -12290,7 +12134,7 @@ func (z *StorageInfo) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Disks")
 				return
 			}
-			if cap(z.Disks) >= int(zb0002) {
+			if uint64(cap(z.Disks)) >= uint64(zb0002) {
 				z.Disks = (z.Disks)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Disks = make([]Disk, 1024)

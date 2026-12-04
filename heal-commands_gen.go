@@ -31,7 +31,7 @@ func (z *BgHealState) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "OfflineEndpoints")
 				return
 			}
-			if cap(z.OfflineEndpoints) >= int(zb0002) {
+			if uint64(cap(z.OfflineEndpoints)) >= uint64(zb0002) {
 				z.OfflineEndpoints = (z.OfflineEndpoints)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.OfflineEndpoints = make([]string, 1024)
@@ -68,7 +68,7 @@ func (z *BgHealState) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "HealDisks")
 				return
 			}
-			if cap(z.HealDisks) >= int(zb0003) {
+			if uint64(cap(z.HealDisks)) >= uint64(zb0003) {
 				z.HealDisks = (z.HealDisks)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.HealDisks = make([]string, 1024)
@@ -99,7 +99,7 @@ func (z *BgHealState) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Sets")
 				return
 			}
-			if cap(z.Sets) >= int(zb0004) {
+			if uint64(cap(z.Sets)) >= uint64(zb0004) {
 				z.Sets = (z.Sets)[:zb0004]
 			} else if zb0004 > 1024 {
 				z.Sets = make([]SetStatus, 1024)
@@ -435,24 +435,12 @@ func (z *BgHealState) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "OfflineEndpoints")
 				return
 			}
-			if cap(z.OfflineEndpoints) >= int(zb0002) {
+			if uint64(cap(z.OfflineEndpoints)) >= uint64(zb0002) {
 				z.OfflineEndpoints = (z.OfflineEndpoints)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.OfflineEndpoints = make([]string, 1024)
 			} else {
 				z.OfflineEndpoints = make([]string, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.OfflineEndpoints) {
-					if za0001 == cap(z.OfflineEndpoints) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.OfflineEndpoints = append(make([]string, 0, 2*za0001), z.OfflineEndpoints...)
-						} else {
-							z.OfflineEndpoints = append(make([]string, 0, zb0002), z.OfflineEndpoints...)
-						}
-					}
-					z.OfflineEndpoints = (z.OfflineEndpoints)[:za0001+1]
-				}
+			for za0001 := range z.OfflineEndpoints {
 				z.OfflineEndpoints[za0001], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "OfflineEndpoints", za0001)
@@ -476,24 +464,12 @@ func (z *BgHealState) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "HealDisks")
 				return
 			}
-			if cap(z.HealDisks) >= int(zb0003) {
+			if uint64(cap(z.HealDisks)) >= uint64(zb0003) {
 				z.HealDisks = (z.HealDisks)[:zb0003]
-			} else if zb0003 > 1024 {
-				z.HealDisks = make([]string, 1024)
 			} else {
 				z.HealDisks = make([]string, zb0003)
 			}
-			for za0002 := 0; uint32(za0002) < zb0003; za0002++ {
-				if za0002 == len(z.HealDisks) {
-					if za0002 == cap(z.HealDisks) {
-						if uint64(zb0003) > 2*uint64(za0002) {
-							z.HealDisks = append(make([]string, 0, 2*za0002), z.HealDisks...)
-						} else {
-							z.HealDisks = append(make([]string, 0, zb0003), z.HealDisks...)
-						}
-					}
-					z.HealDisks = (z.HealDisks)[:za0002+1]
-				}
+			for za0002 := range z.HealDisks {
 				z.HealDisks[za0002], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "HealDisks", za0002)
@@ -511,7 +487,7 @@ func (z *BgHealState) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Sets")
 				return
 			}
-			if cap(z.Sets) >= int(zb0004) {
+			if uint64(cap(z.Sets)) >= uint64(zb0004) {
 				z.Sets = (z.Sets)[:zb0004]
 			} else if zb0004 > 1024 {
 				z.Sets = make([]SetStatus, 1024)
@@ -1453,7 +1429,7 @@ func (z *HealResultItem) DecodeMsg(dc *msgp.Reader) (err error) {
 						err = msgp.WrapError(err, "Before", "Drives")
 						return
 					}
-					if cap(z.Before.Drives) >= int(zb0004) {
+					if uint64(cap(z.Before.Drives)) >= uint64(zb0004) {
 						z.Before.Drives = (z.Before.Drives)[:zb0004]
 					} else if zb0004 > 1024 {
 						z.Before.Drives = make([]HealDriveInfo, 1024)
@@ -1542,7 +1518,7 @@ func (z *HealResultItem) DecodeMsg(dc *msgp.Reader) (err error) {
 						err = msgp.WrapError(err, "After", "Drives")
 						return
 					}
-					if cap(z.After.Drives) >= int(zb0007) {
+					if uint64(cap(z.After.Drives)) >= uint64(zb0007) {
 						z.After.Drives = (z.After.Drives)[:zb0007]
 					} else if zb0007 > 1024 {
 						z.After.Drives = make([]HealDriveInfo, 1024)
@@ -2082,7 +2058,7 @@ func (z *HealResultItem) UnmarshalMsg(bts []byte) (o []byte, err error) {
 						err = msgp.WrapError(msgp.ErrShortBytes, "Before", "Drives")
 						return
 					}
-					if cap(z.Before.Drives) >= int(zb0004) {
+					if uint64(cap(z.Before.Drives)) >= uint64(zb0004) {
 						z.Before.Drives = (z.Before.Drives)[:zb0004]
 					} else if zb0004 > 1024 {
 						z.Before.Drives = make([]HealDriveInfo, 1024)
@@ -2175,7 +2151,7 @@ func (z *HealResultItem) UnmarshalMsg(bts []byte) (o []byte, err error) {
 						err = msgp.WrapError(msgp.ErrShortBytes, "After", "Drives")
 						return
 					}
-					if cap(z.After.Drives) >= int(zb0007) {
+					if uint64(cap(z.After.Drives)) >= uint64(zb0007) {
 						z.After.Drives = (z.After.Drives)[:zb0007]
 					} else if zb0007 > 1024 {
 						z.After.Drives = make([]HealDriveInfo, 1024)
@@ -2692,7 +2668,7 @@ func (z *HealTaskStatus) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Items")
 				return
 			}
-			if cap(z.Items) >= int(zb0002) {
+			if uint64(cap(z.Items)) >= uint64(zb0002) {
 				z.Items = (z.Items)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Items = make([]HealResultItem, 1024)
@@ -2917,7 +2893,7 @@ func (z *HealTaskStatus) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Items")
 				return
 			}
-			if cap(z.Items) >= int(zb0002) {
+			if uint64(cap(z.Items)) >= uint64(zb0002) {
 				z.Items = (z.Items)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Items = make([]HealResultItem, 1024)
@@ -3125,7 +3101,7 @@ func (z *HealingDisk) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "QueuedBuckets")
 				return
 			}
-			if cap(z.QueuedBuckets) >= int(zb0002) {
+			if uint64(cap(z.QueuedBuckets)) >= uint64(zb0002) {
 				z.QueuedBuckets = (z.QueuedBuckets)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.QueuedBuckets = make([]string, 1024)
@@ -3156,7 +3132,7 @@ func (z *HealingDisk) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "HealedBuckets")
 				return
 			}
-			if cap(z.HealedBuckets) >= int(zb0003) {
+			if uint64(cap(z.HealedBuckets)) >= uint64(zb0003) {
 				z.HealedBuckets = (z.HealedBuckets)[:zb0003]
 			} else if zb0003 > 1024 {
 				z.HealedBuckets = make([]string, 1024)
@@ -3739,24 +3715,12 @@ func (z *HealingDisk) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "QueuedBuckets")
 				return
 			}
-			if cap(z.QueuedBuckets) >= int(zb0002) {
+			if uint64(cap(z.QueuedBuckets)) >= uint64(zb0002) {
 				z.QueuedBuckets = (z.QueuedBuckets)[:zb0002]
-			} else if zb0002 > 1024 {
-				z.QueuedBuckets = make([]string, 1024)
 			} else {
 				z.QueuedBuckets = make([]string, zb0002)
 			}
-			for za0001 := 0; uint32(za0001) < zb0002; za0001++ {
-				if za0001 == len(z.QueuedBuckets) {
-					if za0001 == cap(z.QueuedBuckets) {
-						if uint64(zb0002) > 2*uint64(za0001) {
-							z.QueuedBuckets = append(make([]string, 0, 2*za0001), z.QueuedBuckets...)
-						} else {
-							z.QueuedBuckets = append(make([]string, 0, zb0002), z.QueuedBuckets...)
-						}
-					}
-					z.QueuedBuckets = (z.QueuedBuckets)[:za0001+1]
-				}
+			for za0001 := range z.QueuedBuckets {
 				z.QueuedBuckets[za0001], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "QueuedBuckets", za0001)
@@ -3774,24 +3738,12 @@ func (z *HealingDisk) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "HealedBuckets")
 				return
 			}
-			if cap(z.HealedBuckets) >= int(zb0003) {
+			if uint64(cap(z.HealedBuckets)) >= uint64(zb0003) {
 				z.HealedBuckets = (z.HealedBuckets)[:zb0003]
-			} else if zb0003 > 1024 {
-				z.HealedBuckets = make([]string, 1024)
 			} else {
 				z.HealedBuckets = make([]string, zb0003)
 			}
-			for za0002 := 0; uint32(za0002) < zb0003; za0002++ {
-				if za0002 == len(z.HealedBuckets) {
-					if za0002 == cap(z.HealedBuckets) {
-						if uint64(zb0003) > 2*uint64(za0002) {
-							z.HealedBuckets = append(make([]string, 0, 2*za0002), z.HealedBuckets...)
-						} else {
-							z.HealedBuckets = append(make([]string, 0, zb0003), z.HealedBuckets...)
-						}
-					}
-					z.HealedBuckets = (z.HealedBuckets)[:za0002+1]
-				}
+			for za0002 := range z.HealedBuckets {
 				z.HealedBuckets[za0002], bts, err = msgp.ReadStringBytes(bts)
 				if err != nil {
 					err = msgp.WrapError(err, "HealedBuckets", za0002)
@@ -4081,7 +4033,7 @@ func (z *SetStatus) DecodeMsg(dc *msgp.Reader) (err error) {
 				err = msgp.WrapError(err, "Disks")
 				return
 			}
-			if cap(z.Disks) >= int(zb0002) {
+			if uint64(cap(z.Disks)) >= uint64(zb0002) {
 				z.Disks = (z.Disks)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Disks = make([]Disk, 1024)
@@ -4299,7 +4251,7 @@ func (z *SetStatus) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				err = msgp.WrapError(msgp.ErrShortBytes, "Disks")
 				return
 			}
-			if cap(z.Disks) >= int(zb0002) {
+			if uint64(cap(z.Disks)) >= uint64(zb0002) {
 				z.Disks = (z.Disks)[:zb0002]
 			} else if zb0002 > 1024 {
 				z.Disks = make([]Disk, 1024)
