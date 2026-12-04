@@ -11,7 +11,8 @@ aursu/minio pins.
   fork (aursu/msgp, its note 01).
 - The 16 `*_gen.go` files and their tests are regenerated with it
   (`go generate -run '^msgp' ./...`; the `stringer` directives are not
-  touched). No hand edit.
+  touched); 15 change, `utils_gen.go` comes out the same. No hand
+  edit.
 
 The replace applies only to this module's own builds and generation; a
 consumer gets the runtime of whatever msgp it builds with (aursu/minio
@@ -50,6 +51,23 @@ current golangci-lint refuses `1 << (iota)` in `metrics.go` (now
 `1 << iota`, the same constant); govulncheck on Go 1.24 reports a
 `net/http` vulnerability fixed only in 1.26.11, so the analysis runs on
 1.27.x, the Go that builds aursu/minio.
+
+`go.mod` also takes `github.com/prometheus/prometheus` from v0.303.0 to
+v0.311.3, for four vulnerabilities govulncheck reports in code this
+module calls (GO-2026-5710, -5662, -5381, -5264). With it come `go 1.25.0`
+and newer `x/crypto`, `x/net`, `x/sys`, `x/text`, `x/sync`,
+`prometheus/common`, `procfs`, `protobuf` and `klauspost/compress`.
+aursu/minio already builds with v0.311.3 and with versions of all of
+them at least as new (`go 1.26.0`), so its build does not change.
+
+One hand edit comes with it: from `prometheus/common` v0.66 a zero
+`expfmt.TextParser` panics ("Invalid name validation scheme requested:
+unset"), so `ParsePrometheusResults` makes it with
+`expfmt.NewTextParser(model.UTF8Validation)`, the scheme that was the
+default. `TestParsePrometheusResults…` caught it. Any consumer that
+builds with a newer `common` has the same panic on `v3.0.110` and
+earlier: aursu/mc (madmin v3.0.107, common v0.67.5) panics in
+`mc admin prometheus metrics --json`, reproduced on its `master`.
 
 ## Tests
 

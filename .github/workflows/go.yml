@@ -40,8 +40,9 @@ jobs:
          go vet ./...
          # The generator of the go.mod replace (aursu/msgp, fork/notes/01),
          # not upstream's latest, built from the tag the replace names.
+         msgp_path=$(go list -m -f '{{.Replace.Path}}' github.com/tinylib/msgp)
          msgp_version=$(go list -m -f '{{.Replace.Version}}' github.com/tinylib/msgp)
-         git clone -q --depth 1 --branch "$msgp_version" https://github.com/aursu/msgp "$RUNNER_TEMP/msgp"
+         git clone -q --depth 1 --branch "$msgp_version" "https://$msgp_path" "$RUNNER_TEMP/msgp"
          (cd "$RUNNER_TEMP/msgp" && go install .)
          go install -v golang.org/x/tools/cmd/stringer@latest
          export PATH=${PATH}:$(go env GOPATH)/bin

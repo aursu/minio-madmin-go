@@ -42,8 +42,11 @@ func TestForkClaims(t *testing.T) {
 		t.Fatal(err)
 	}
 	at := 0
-	for one[at] == two[at] {
+	for at < len(one) && at < len(two) && one[at] == two[at] {
 		at++
+	}
+	if at == len(one) || at == len(two) {
+		t.Fatal("the two encodings do not differ")
 	}
 	msg := binary.BigEndian.AppendUint32(append(bytes.Clone(one[:at]), 0xdf), claim) // map32
 	allocated := func(f func()) uint64 {
