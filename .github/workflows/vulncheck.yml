@@ -20,7 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        go-version: [ 1.24.x ]
+        # The Go that builds aursu/minio; 1.24 no longer gets security fixes.
+        go-version: [ 1.27.x ]
     steps:
     - name: Check out code into the Go module directory
       uses: actions/checkout@v4

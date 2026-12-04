@@ -45,6 +45,12 @@ upstream generator, which would always find the committed code changed;
 it builds the generator of the replace now, from the aursu/msgp tag that
 `go.mod` names.
 
+Also red on the first run, and not from this change: gofumpt of the
+current golangci-lint refuses `1 << (iota)` in `metrics.go` (now
+`1 << iota`, the same constant); govulncheck on Go 1.24 reports a
+`net/http` vulnerability fixed only in 1.26.11, so the analysis runs on
+1.27.x, the Go that builds aursu/minio.
+
 ## Tests
 
 `fork_claims_test.go`, `TestForkClaims`: fails on `v3.0.110` (56 MB),
