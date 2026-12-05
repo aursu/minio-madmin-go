@@ -1,7 +1,9 @@
 # 01 — generated decoders allocate as the data arrives
 
 Date: 2026-12-04. Fork of `minio/madmin-go` at `v3.0.110`, the version
-aursu/minio pins.
+aursu/minio pins. Released as `v3.0.110-aursu.1` (the merge of #1),
+which aursu/minio's `go.mod` replaces `github.com/minio/madmin-go/v3`
+with.
 
 ## What
 
@@ -76,8 +78,11 @@ unset"), so `ParsePrometheusResults` makes it with
 `expfmt.NewTextParser(model.UTF8Validation)`, the scheme that was the
 default. `TestParsePrometheusResults…` caught it. Any consumer that
 builds with a newer `common` has the same panic on `v3.0.110` and
-earlier: aursu/mc (madmin v3.0.107, common v0.67.5) panics in
-`mc admin prometheus metrics --json`, reproduced on its `master`.
+earlier: aursu/mc (madmin `v3.0.107-0.20250415152934-4b504b82db63`,
+common v0.67.5) panics in `mc admin prometheus metrics --json`,
+reproduced on its `master`. Corrected 2026-12-05: this said "madmin
+v3.0.107"; the pseudo-version is commit `4b504b8`, `v3.0.106` plus seven
+commits, one commit before `v3.0.107`.
 
 The Regenerate step's check never worked, upstream either: `grep
 '_gen.go$$'` needs a literal `$` before the end of the line (a Makefile
