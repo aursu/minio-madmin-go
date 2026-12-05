@@ -6,12 +6,14 @@ on:
       - main
       - master
       - v3
+      - 'aursu/**'
 
   push:
     branches:
       - main
       - master
       - v3
+      - 'aursu/**'
 
 jobs:
   build:
@@ -36,11 +38,17 @@ jobs:
     - name: Regenerate, vet and test
       run: |
          go vet ./...
-         go install -v github.com/tinylib/msgp@latest
+         # The generator of the go.mod replace (aursu/msgp, fork/notes/01),
+         # not upstream's latest, built from the tag the replace names.
+         msgp_path=$(go list -m -f '{{.Replace.Path}}' github.com/tinylib/msgp)
+         msgp_version=$(go list -m -f '{{.Replace.Version}}' github.com/tinylib/msgp)
+         git clone -q --depth 1 --branch "$msgp_version" "https://$msgp_path" "$RUNNER_TEMP/msgp"
+         (cd "$RUNNER_TEMP/msgp" && go install .)
          go install -v golang.org/x/tools/cmd/stringer@latest
          export PATH=${PATH}:$(go env GOPATH)/bin
          go generate ./... >/dev/null
-         (! git diff --name-only | grep '_gen.go$$') || (echo "Non-committed changes in auto-generated code is detected, please commit them to proceed." && false)
+         # '_gen.go$$' (upstream) never matched: a literal $ before the end.
+         (! git diff --name-only | grep '_gen.go$') || (echo "Non-committed changes in auto-generated code is detected, please commit them to proceed." && false)
 
   test:
     name: Testing Go ${{ matrix.go-version }} on ${{ matrix.os }}
@@ -48,7 +56,10 @@ jobs:
     strategy:
       matrix:
         go-version: [1.23.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # No macos-latest: in this fork the job got no runner within 15
+        # minutes twice and was cancelled before its first step
+        # (2026-12-04); aursu/minio builds and runs on Linux only.
+        os: [ubuntu-latest, windows-latest]
     steps:
     - name: Set up Go ${{ matrix.go-version }} on ${{ matrix.os }}
       uses: actions/setup-go@v5
