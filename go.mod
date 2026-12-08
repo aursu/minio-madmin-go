@@ -51,4 +51,4 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 )
 
-replace github.com/tinylib/msgp => github.com/aursu/msgp v1.6.5-aursu.2
+replace github.com/tinylib/msgp => github.com/aursu/msgp v1.6.5-aursu.3
