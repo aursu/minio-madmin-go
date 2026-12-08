@@ -6114,11 +6114,7 @@ func (z *RPCMetrics) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if z.ByDestination == nil {
-				if zb0002 > 1024 {
-					z.ByDestination = make(map[string]RPCMetrics, 1024)
-				} else {
-					z.ByDestination = make(map[string]RPCMetrics, zb0002)
-				}
+				z.ByDestination = make(map[string]RPCMetrics)
 			} else if len(z.ByDestination) > 0 {
 				clear(z.ByDestination)
 			}
@@ -6147,11 +6143,7 @@ func (z *RPCMetrics) DecodeMsg(dc *msgp.Reader) (err error) {
 				return
 			}
 			if z.ByCaller == nil {
-				if zb0003 > 1024 {
-					z.ByCaller = make(map[string]RPCMetrics, 1024)
-				} else {
-					z.ByCaller = make(map[string]RPCMetrics, zb0003)
-				}
+				z.ByCaller = make(map[string]RPCMetrics)
 			} else if len(z.ByCaller) > 0 {
 				clear(z.ByCaller)
 			}
@@ -6633,11 +6625,7 @@ func (z *RPCMetrics) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if z.ByDestination == nil {
-				if zb0002 > 1024 {
-					z.ByDestination = make(map[string]RPCMetrics, 1024)
-				} else {
-					z.ByDestination = make(map[string]RPCMetrics, zb0002)
-				}
+				z.ByDestination = make(map[string]RPCMetrics)
 			} else if len(z.ByDestination) > 0 {
 				clear(z.ByDestination)
 			}
@@ -6670,11 +6658,7 @@ func (z *RPCMetrics) UnmarshalMsg(bts []byte) (o []byte, err error) {
 				return
 			}
 			if z.ByCaller == nil {
-				if zb0003 > 1024 {
-					z.ByCaller = make(map[string]RPCMetrics, 1024)
-				} else {
-					z.ByCaller = make(map[string]RPCMetrics, zb0003)
-				}
+				z.ByCaller = make(map[string]RPCMetrics)
 			} else if len(z.ByCaller) > 0 {
 				clear(z.ByCaller)
 			}
