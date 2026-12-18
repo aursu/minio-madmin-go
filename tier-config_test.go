@@ -21,6 +21,7 @@ package madmin
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 )
 
@@ -124,5 +125,38 @@ func TestUnmarshalInvalidTierConfig(t *testing.T) {
 	err := json.Unmarshal(evilJSON, &cfg)
 	if err != ErrTierTypeUnsupported {
 		t.Fatalf("Expected to fail with unsupported type but got %v", err)
+	}
+}
+
+// Clone is what the server lists (ListTiers): no credential may survive it.
+func TestTierConfigCloneRedactsCredentials(t *testing.T) {
+	const secret = "credential-must-not-leak"
+	tiers := []TierConfig{
+		{Version: TierConfigVer, Type: S3, Name: "S3", S3: &TierS3{AccessKey: "ak", SecretKey: secret}},
+		{Version: TierConfigVer, Type: MinIO, Name: "MINIO", MinIO: &TierMinIO{AccessKey: "ak", SecretKey: secret}},
+		{Version: TierConfigVer, Type: GCS, Name: "GCS", GCS: &TierGCS{Creds: secret}},
+		{Version: TierConfigVer, Type: Azure, Name: "AZKEY", Azure: &TierAzure{AccountName: "acct", AccountKey: secret}},
+		{Version: TierConfigVer, Type: Azure, Name: "AZSP", Azure: &TierAzure{AccountName: "acct", SPAuth: ServicePrincipalAuth{TenantID: "tenant", ClientID: "client", ClientSecret: secret}}},
+	}
+	for _, tier := range tiers {
+		cloned := tier.Clone()
+		b, err := json.Marshal(cloned)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(b), secret) {
+			t.Errorf("%s: the clone carries a credential: %s", tier.Name, b)
+		}
+		if tier.Name == "AZSP" && !cloned.Azure.IsSPEnabled() {
+			t.Errorf("%s: the clone no longer says that the tier uses a service principal", tier.Name)
+		}
+	}
+	// A tier without a service principal does not get one in its clone.
+	if c := tiers[3].Clone(); c.Azure.SPAuth.ClientSecret != "" || c.Azure.IsSPEnabled() {
+		t.Errorf("AZKEY: the clone shows a service principal secret %q", c.Azure.SPAuth.ClientSecret)
+	}
+	// The source is not changed.
+	if tiers[4].Azure.SPAuth.ClientSecret != secret {
+		t.Errorf("AZSP: Clone changed the source")
 	}
 }
