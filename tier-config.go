@@ -140,6 +140,12 @@ func (cfg *TierConfig) Clone() TierConfig {
 	case Azure:
 		az = *cfg.Azure
 		az.AccountKey = "REDACTED"
+		// A service principal's secret is a credential as much as the
+		// account key (fork note 03). Redacted only when set, so that
+		// IsSPEnabled still tells which way the tier authenticates.
+		if az.SPAuth.ClientSecret != "" {
+			az.SPAuth.ClientSecret = "REDACTED"
+		}
 	case GCS:
 		gcs = *cfg.GCS
 		gcs.Creds = "REDACTED"
